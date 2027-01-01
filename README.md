@@ -9,8 +9,8 @@ a bundle in stores with a Hyvä theme, like
 - Configurable products: options and values that are restricted to variants appear when a matching variant is selected. As
   long as several variants are possible, everything that fits one of them is visible.
 - Bundle products: the options appear below the bundle option they belong to, with the price of the selected ones.
-- Hidden options lose their value and are not added to the cart. Like in Luma, an option that is restricted to some products
-  should not be required, because Magento then requires it for the other products, too.
+- Hidden options lose their value and are not added to the cart. A required option is required only for the products it is
+  available for (since version 6.0.4 of the base module).
 - The link "Edit Options" in the cart, and the page on which the options of the products of a bundle are changed.
 
 ## How it works

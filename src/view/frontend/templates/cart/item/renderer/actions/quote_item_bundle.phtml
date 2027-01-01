@@ -1,0 +1,24 @@
+<?php /** @noinspection PhpUnhandledExceptionInspection */
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\CatalogProductOptionComposite\Block\Cart\Item\Renderer\Actions\QuoteItemBundle;
+use Magento\Framework\Escaper;
+
+/** @var Escaper $escaper */
+/** @var QuoteItemBundle $block */
+?>
+
+<?php if ($block->isProductVisibleInSiteVisibility() && $block->showCompositeUrl()): ?>
+    <a class="cart-item-edit-options"
+       href="<?= $escaper->escapeUrl($block->getCompositeUrl()); ?>"
+       title="<?= $escaper->escapeHtmlAttr(__('Edit item options')); ?>">
+        <span><?= $escaper->escapeHtml(__('Edit Options')); ?></span>
+    </a>
+<?php endif ?>

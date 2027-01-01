@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\CatalogProductOptionComposite\Block\Product\View\Options\Composite\Bundle;
+use Magento\Framework\Escaper;
+
+/** @var Escaper $escaper */
+/** @var Bundle $block */
+?>
+<div hidden
+     data-option-composite="<?= $escaper->escapeHtmlAttr($block->getConfig(), false) ?>"
+     data-bundle-option-id="<?= (int)$block->getBundleOption()->getId() ?>"></div>

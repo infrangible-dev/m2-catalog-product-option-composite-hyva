@@ -1,0 +1,32 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\CatalogProductOptionComposite\Block\Quote\Item\Bundle\Products\Selection\Options;
+use Magento\Framework\Escaper;
+
+/** @var Escaper $escaper */
+/** @var Options $block */
+
+$bundleOption = $block->getBundleOption();
+$product = $block->getProduct();
+$options = $block->getOptions();
+?>
+<?php if ($options): ?>
+    <div class="quote-item-bundle-selection-options"
+         data-quote-item-options="<?= $escaper->escapeHtmlAttr($block->getJsonConfig(), false) ?>">
+        <?php foreach ($options as $option): ?>
+            <?= /* @noEscape */ $block->getBundleOptionHtml($bundleOption, $product, $option) ?>
+        <?php endforeach; ?>
+        <div class="product-options-price" hidden>
+            <span class="price-label"><?= $escaper->escapeHtml(__('Selected product options')) ?>:</span>
+            <span class="price"></span>
+        </div>
+    </div>
+<?php endif; ?>

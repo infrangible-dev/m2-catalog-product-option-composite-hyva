@@ -1,0 +1,34 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\CatalogProductOptionComposite\Block\Catalog\Product\View\Type\Bundle\Options\Options;
+use Magento\Framework\Escaper;
+
+/** @var Escaper $escaper */
+/** @var Options $block */
+
+$optionsPriceHtml = $block->renderBundleOptionsPriceHtml();
+
+// without a price, the bundle option has no custom options
+if ($optionsPriceHtml === '') {
+    return;
+}
+
+$scriptUrl = $block->getViewFileUrl('Infrangible_CatalogProductOptionCompositeHyva::js/init-options.js');
+?>
+<div class="bundle-option-custom-options"
+     data-option-composite-options
+     x-data="infrangibleCompositeOptions"
+     x-bind="eventListeners">
+    <script src="<?= $escaper->escapeUrl($scriptUrl) ?>"></script>
+    <?= /* @noEscape */ $block->renderBundleOptionsHtml() ?>
+    <script src="<?= $escaper->escapeUrl($scriptUrl) ?>"></script>
+    <?= /* @noEscape */ $optionsPriceHtml ?>
+</div>

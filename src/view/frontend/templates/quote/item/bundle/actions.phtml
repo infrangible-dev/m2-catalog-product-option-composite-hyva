@@ -15,21 +15,25 @@ use Magento\Framework\Escaper;
 /** @var Bundle $block */
 
 $product = $block->getProduct();
-$backButtonText = $product->getData('quote_item_bundle_back_button_text');
-$backButtonText = is_string($backButtonText) && $backButtonText !== '' ? $backButtonText : __('Go Back');
-$updateButtonText = $product->getData('quote_item_bundle_update_button_text');
-$updateButtonText = is_string($updateButtonText) && $updateButtonText !== '' ? $updateButtonText :
-    __('Update Shopping Cart');
+$texts = ['back' => __('Go Back'), 'update' => __('Update Shopping Cart')];
+
+foreach (array_keys($texts) as $button) {
+    $text = $product->getData('quote_item_bundle_' . $button . '_button_text');
+
+    if (is_string($text) && $text !== '') {
+        $texts[$button] = $text;
+    }
+}
 ?>
 <a class="btn btn-secondary"
    href="<?= $escaper->escapeUrl($block->getUrl('checkout/cart')) ?>"
-   title="<?= $escaper->escapeHtmlAttr($backButtonText) ?>">
-    <span><?= $escaper->escapeHtml($backButtonText) ?></span>
+   title="<?= $escaper->escapeHtmlAttr($texts['back']) ?>">
+    <span><?= $escaper->escapeHtml($texts['back']) ?></span>
 </a>
 <button type="submit"
         name="update_cart_action"
         value="update_qty"
-        title="<?= $escaper->escapeHtmlAttr($updateButtonText) ?>"
+        title="<?= $escaper->escapeHtmlAttr($texts['update']) ?>"
         class="btn btn-primary">
-    <span><?= $escaper->escapeHtml($updateButtonText) ?></span>
+    <span><?= $escaper->escapeHtml($texts['update']) ?></span>
 </button>

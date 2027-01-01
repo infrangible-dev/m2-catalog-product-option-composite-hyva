@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\CatalogProductOptionComposite\Block\Quote\Item\Bundle;
+use Magento\Framework\Escaper;
+
+/** @var Escaper $escaper */
+/** @var Bundle $block */
+
+$product = $block->getProduct();
+$backButtonText = $product->getData('quote_item_bundle_back_button_text');
+$backButtonText = is_string($backButtonText) && $backButtonText !== '' ? $backButtonText : __('Go Back');
+$updateButtonText = $product->getData('quote_item_bundle_update_button_text');
+$updateButtonText = is_string($updateButtonText) && $updateButtonText !== '' ? $updateButtonText :
+    __('Update Shopping Cart');
+?>
+<a class="btn btn-secondary"
+   href="<?= $escaper->escapeUrl($block->getUrl('checkout/cart')) ?>"
+   title="<?= $escaper->escapeHtmlAttr($backButtonText) ?>">
+    <span><?= $escaper->escapeHtml($backButtonText) ?></span>
+</a>
+<button type="submit"
+        name="update_cart_action"
+        value="update_qty"
+        title="<?= $escaper->escapeHtmlAttr($updateButtonText) ?>"
+        class="btn btn-primary">
+    <span><?= $escaper->escapeHtml($updateButtonText) ?></span>
+</button>

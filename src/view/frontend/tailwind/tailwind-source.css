@@ -1,0 +1,83 @@
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+.product-option-composite-hidden {
+    display: none !important;
+}
+
+.bundle-option-custom-options {
+    margin-top: 0.75rem;
+}
+
+.product-options-price {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    margin-top: 0.5rem;
+}
+
+.product-options-price .price {
+    font-weight: 600;
+}
+
+.cart-item-edit-options {
+    font-size: 0.875rem;
+    padding: 0.5rem;
+    text-decoration: underline;
+}
+
+.products-grid .product-items:has(.quote-item-bundle-selection) {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+}
+
+.quote-item-bundle-selection {
+    background-color: #fff;
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+.quote-item-bundle-selection .product-item-name {
+    display: block;
+    margin: 0.75rem 0 0.25rem;
+}
+
+.quote-item-bundle-selection-options .field {
+    margin-top: 0.75rem;
+}
+
+.quote-item-bundle-selection-options .field > .label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.quote-item-bundle-selection-options select {
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    width: 100%;
+}
+
+.quote-item-bundle-selection-options .choice {
+    align-items: flex-start;
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.375rem;
+}
+
+.quote-item-bundle-selection-options .choice input {
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+}
+
+.cart-container .cart.main.actions:has(> .btn) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin: 1.5rem 0;
+}
